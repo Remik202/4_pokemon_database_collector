@@ -8,6 +8,10 @@ from .models import Pokemon, PokemonEntity
 MOSCOW_CENTER = [55.751244, 37.618423]
 
 
+def _get_pokemon_image_url(pokemon_entity):
+    return pokemon_entity.pokemon.image.url if pokemon_entity.pokemon.image else ''
+
+
 def add_pokemon(folium_map, lat, lon, image_url):
     icon = folium.features.CustomIcon(
         image_url,
@@ -29,7 +33,7 @@ def show_all_pokemons(request):
             folium_map,
             pokemon_entity.latitude,
             pokemon_entity.longitude,
-            pokemon_entity.pokemon.image.url if pokemon_entity.pokemon.image else ''
+            _get_pokemon_image_url(pokemon_entity),
         )
 
     for pokemon in pokemons:
@@ -77,7 +81,7 @@ def show_pokemon(request, pokemon_id):
             folium_map,
             entity.latitude,
             entity.longitude,
-            pokemon.image.url if pokemon.image else '',
+            _get_pokemon_image_url(entity),
         )
 
     return render(request, 'pokemon.html', context={
